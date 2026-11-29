@@ -36,11 +36,11 @@ class HashMap
   end
 
   def keys
-    @buckets.flatten.map { |k, v| k }
+    @buckets.flatten(1).map { |k, v| k }
   end
 
   def has_key?(key)
-    keys.include?(key)
+    bucket_for(key).any? { |k, _| k == key }
   end
 
   private
